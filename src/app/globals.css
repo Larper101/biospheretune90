@@ -1,0 +1,353 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Space Grotesk", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", ui-monospace, SFMono-Regular, Consolas, monospace;
+  --bg-obsidian: #070c0a;
+  --bg-forest-deep: #0b1411;
+  --bg-forest-surface: #101c17;
+  --bg-glass: rgba(10, 19, 15, 0.74);
+  --bg-glass-elevated: rgba(15, 28, 22, 0.86);
+  --border-subtle: rgba(110, 231, 183, 0.14);
+  --border-strong: rgba(52, 211, 153, 0.34);
+  --text-primary: #ecf7f2;
+  --text-secondary: #a8c7b9;
+  --text-muted: #789a8b;
+  --accent-emerald: #10b981;
+  --accent-emerald-bright: #34d399;
+  --accent-amber: #f59e0b;
+  --accent-rose: #f43f5e;
+  --accent-cyan: #38bdf8;
+  --scrollbar-thumb: rgba(52, 211, 153, 0.35);
+  --scrollbar-track: rgba(9, 17, 14, 0.6);
+  accent-color: var(--accent-emerald);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-obsidian);
+  color: var(--text-primary);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  text-align: start;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display), var(--font-sans), sans-serif;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom Scrollbars (standard + @supports fallback) */
+.bio-scroll {
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+@supports not (scrollbar-color: auto) {
+  .bio-scroll {
+    scrollbar-width: auto;
+  }
+  .bio-scroll::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .bio-scroll::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 999px;
+  }
+  .bio-scroll::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+}
+
+/* Glass Surfaces */
+.bio-glass {
+  background: var(--bg-glass);
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 18px 44px -16px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.bio-glass-elevated {
+  background: var(--bg-glass-elevated);
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 24px 60px -18px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(167, 243, 208, 0.08);
+}
+
+/* Focus Visibility (WCAG 2.4.7 & 1.4.11) */
+:where(button, a[href], input, select, textarea, [tabindex="0"]):focus-visible {
+  outline: 2px solid var(--accent-emerald-bright);
+  outline-offset: 2px;
+}
+
+/* Visually hidden utility */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Native Modal Dialog Rules (scroll lock & top-layer animation) */
+dialog:modal {
+  overscroll-behavior: contain;
+  border: 1px solid var(--border-strong);
+  border-radius: 1rem;
+  background: #0d1814;
+  color: var(--text-primary);
+  padding: 0;
+  max-inline-size: min(32rem, calc(100dvw - 2rem));
+  box-shadow: 0 32px 80px -20px rgba(0, 0, 0, 0.9);
+  opacity: 0;
+  transform: translateY(8px) scale(0.98);
+  transition:
+    opacity 0.2s ease-out,
+    transform 0.2s ease-out,
+    display 0.2s allow-discrete,
+    overlay 0.2s allow-discrete;
+}
+
+dialog:modal[open] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@starting-style {
+  dialog:modal[open] {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(3, 7, 5, 0.72);
+  backdrop-filter: blur(6px);
+}
+
+/* Popover Hint Tooltips */
+[popover="hint"] {
+  background: #102019;
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  border-radius: 0.5rem;
+  padding: 0.45rem 0.7rem;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  max-inline-size: 16rem;
+  box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.8);
+}
+
+[popover]:is(:popover-open, .\:popover-open) {
+  display: block;
+}
+
+@supports not selector(:popover-open) {
+  [popover]:not(.\:popover-open) {
+    display: none;
+  }
+}
+
+/* Accessible Range Slider */
+input[type="range"].bio-slider {
+  --slider-track-size: 0.42rem;
+  --slider-thumb-size: 1.05rem;
+  --slider-track-radius: 999px;
+  --slider-thumb-radius: 50%;
+  --slider-track-color: rgba(167, 243, 208, 0.16);
+  --slider-fill-color: #10b981;
+  --slider-thumb-color: #34d399;
+
+  appearance: none;
+  inline-size: 100%;
+  block-size: 1.75rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].bio-slider::-webkit-slider-runnable-track {
+  block-size: var(--slider-track-size);
+  border: 0;
+  border-radius: var(--slider-track-radius);
+  background: var(--slider-track-color);
+}
+
+input[type="range"].bio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  inline-size: var(--slider-thumb-size);
+  block-size: var(--slider-thumb-size);
+  margin-block-start: calc((var(--slider-track-size) - var(--slider-thumb-size)) / 2);
+  border: 2px solid #07100c;
+  border-radius: var(--slider-thumb-radius);
+  background: var(--slider-thumb-color);
+  box-shadow: 0 0 10px rgba(52, 211, 153, 0.45);
+}
+
+input[type="range"].bio-slider::-moz-range-track {
+  block-size: var(--slider-track-size);
+  border: 0;
+  border-radius: var(--slider-track-radius);
+  background: var(--slider-track-color);
+}
+
+input[type="range"].bio-slider::-moz-range-progress {
+  block-size: var(--slider-track-size);
+  border-radius: var(--slider-track-radius);
+  background: var(--slider-fill-color);
+}
+
+input[type="range"].bio-slider::-moz-range-thumb {
+  inline-size: var(--slider-thumb-size);
+  block-size: var(--slider-thumb-size);
+  border: 2px solid #07100c;
+  border-radius: var(--slider-thumb-radius);
+  background: var(--slider-thumb-color);
+}
+
+/* Accessible Native Switch Fallback */
+input[type="checkbox"].bio-switch {
+  accent-color: var(--accent-emerald);
+  inline-size: 2.25rem;
+  block-size: 1.25rem;
+  cursor: pointer;
+}
+
+/* Branded Native Progress Bar */
+progress.bio-progress {
+  appearance: none;
+  border: 1px solid var(--border-subtle);
+  background: rgba(16, 36, 27, 0.9);
+  border-radius: 999px;
+}
+
+progress.bio-progress::-webkit-progress-bar {
+  background: rgba(16, 36, 27, 0.9);
+  border-radius: 999px;
+}
+
+progress.bio-progress::-webkit-progress-value {
+  background: linear-gradient(90deg, #059669, #34d399);
+  border-radius: 999px;
+  transition: width 180ms ease-out;
+}
+
+progress.bio-progress::-moz-progress-bar {
+  background: linear-gradient(90deg, #059669, #34d399);
+  border-radius: 999px;
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: no-preference) {
+  .bio-pulse-subtle {
+    animation: bioPulse 2.4s ease-in-out infinite;
+  }
+  .bio-spin-slow {
+    animation: bioSpin 14s linear infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog:modal {
+    transition: opacity 0.05s linear;
+    transform: none;
+  }
+}
+
+@keyframes bioPulse {
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes bioSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* High Contrast / Forced Colors Support */
+@media (forced-colors: active) {
+  .bio-glass,
+  .bio-glass-elevated {
+    border: 1px solid CanvasText;
+    background: Canvas;
+  }
+}
+
+/* Print-Friendly Report Styles */
+@media print {
+  :root {
+    color-scheme: light;
+  }
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+    overflow: visible !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-report-sheet {
+    position: static !important;
+    width: 100% !important;
+    max-width: none !important;
+    background: #ffffff !important;
+    color: #111827 !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+  .print-report-sheet * {
+    color: #111827 !important;
+    border-color: #d1d5db !important;
+  }
+}
