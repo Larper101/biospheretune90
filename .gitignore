@@ -18,7 +18,13 @@ coverage/
 .env
 .env.local
 .env.*.local
+,env,local.txt
+.claude/settings.local.json
+*env*local*.txt
 !.env.example
+
+# Raw downloaded assets (only the compressed copies in public/ are committed)
+assets-src/
 
 # Debug & OS Artifacts
 npm-debug.log*

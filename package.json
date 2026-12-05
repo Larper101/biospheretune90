@@ -8,7 +8,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "check:engine": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/engine-snapshot.mjs"
   },
   "dependencies": {
     "@google/genai": "^3.6.1",
